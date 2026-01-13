@@ -1,0 +1,25 @@
+[package]
+name = "chip-registry"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Chip Registry service (v1): mint/transfer/revoke/alias"
+
+[features]
+server = ["dep:axum","dep:tokio","dep:tower-http","dep:uuid","dep:time","dep:ed25519-dalek","dep:ureq"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+blake3 = "1"
+base64 = "0.22"
+uuid = { version = "1", optional = true, features = ["v4"] }
+time = { version = "0.3", optional = true, features = ["macros"] }
+axum = { version = "0.7", optional = true, features = ["macros"] }
+tokio = { version = "1", optional = true, features = ["rt-multi-thread","macros"] }
+tower-http = { version = "0.5", optional = true, features = ["cors"] }
+ed25519-dalek = { version = "2", optional = true, features = ["pkcs8","rand_core"] }
+ureq = { version = "2.9", optional = true, features = ["json"] }
+ubl-axum-kit = { path = "../ubl-axum-kit" }
+json-atomic-lite = { path = "../json-atomic-lite" }
+chip-registry-types = { path = "../chip-registry-types" }

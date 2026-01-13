@@ -1,0 +1,16 @@
+[package]
+name = "ubl-directory"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Directory service: subjects, aliases, links, resolve (v1)."
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+axum = { version = "0.7", features = ["macros"] }
+tokio = { version = "1", features = ["rt-multi-thread","macros"] }
+tower-http = { version = "0.5", features = ["cors"] }
+time = { version = "0.3", features = ["macros"] }
+ubl-axum-kit = { path = "../ubl-axum-kit" }
+json-atomic-lite = { path = "../json-atomic-lite" }

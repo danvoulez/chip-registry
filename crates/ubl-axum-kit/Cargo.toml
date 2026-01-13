@@ -1,0 +1,17 @@
+[package]
+name = "ubl-axum-kit"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Common Axum helpers for UBL services (JWT/JWKS EdDSA verify, JSON Atomic bytes, errors)."
+
+[dependencies]
+axum = { version = "0.7", features = ["macros"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+time = { version = "0.3", features = ["macros"] }
+ulid = "1.1"
+base64 = "0.22"
+ureq = { version = "2.9", features = ["json"] }
+ed25519-dalek = { version = "2", features = ["pkcs8"] }
+json-atomic-lite = { path = "../json-atomic-lite" }
